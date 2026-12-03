@@ -84,7 +84,7 @@ Task {
 }
 ```
 
-Without options the SDK talks to the production host `https://app.zeepnotti.app`. To target another host, pass `Notti.Options(baseUrl:)`. `Notti.Options(opensInAppURLs: false)` stops the SDK from opening In-App web links (see [In-App Messages](#in-app-messages)). The SDK never requests location permission.
+Without options the SDK talks to the production host `https://app.notti.dev`. To target another host, pass `Notti.Options(baseUrl:)`. `Notti.Options(opensInAppURLs: false)` stops the SDK from opening In-App web links (see [In-App Messages](#in-app-messages)). The SDK never requests location permission.
 
 ## Identity and tags
 

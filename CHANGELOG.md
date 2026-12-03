@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The default host is now `https://app.notti.dev`. `https://app.zeepnotti.app` stays active, so earlier SDK versions keep working. Pass `baseUrl` to target another host.
+
 ## [0.3.0] - 2026-11-23
 
 macOS support. One package, the same `NottiSDK` and `NottiSDKExtension` products and pod names, now for macOS 12 or later next to iOS 15 or later (AD-025).

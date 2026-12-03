@@ -270,10 +270,10 @@ final class NottiFacadeInitializeTests: XCTestCase {
         drain()
 
         let url = registrations.first?.url
-        XCTAssertEqual(url?.host, "app.zeepnotti.app")
+        XCTAssertEqual(url?.host, "app.notti.dev")
         XCTAssertEqual(url?.scheme, "https")
-        XCTAssertEqual(NottiFacade.defaultBaseUrl, "https://app.zeepnotti.app")
-        XCTAssertEqual(facade.activeConfig?.baseUrl, "https://app.zeepnotti.app")
+        XCTAssertEqual(NottiFacade.defaultBaseUrl, "https://app.notti.dev")
+        XCTAssertEqual(facade.activeConfig?.baseUrl, "https://app.notti.dev")
     }
 
     func test_twoRacingDifferentInitializesEndWithOneConsistentCore() {

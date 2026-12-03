@@ -15,7 +15,7 @@ final class NottiFacade {
 
     /// Host used when the integrator passes no `baseUrl` (RN `SAAS_BASE_URL`,
     /// `react-native-notti/src/index.tsx`). The only place it is written.
-    static let defaultBaseUrl = "https://app.zeepnotti.app"
+    static let defaultBaseUrl = "https://app.notti.dev"
 
     /// The configuration of the running core. `baseUrl` is the normalized form,
     /// so `https://x/` and `https://x` count as the same. `sdkName` / `sdkVersion`
