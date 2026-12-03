@@ -4,7 +4,7 @@ Native iOS and macOS SDK for [Zeep Notti](https://github.com/zeeplabs) push noti
 
 > **macOS (new in `0.3.0`).** The SDK builds and passes its tests on macOS 12 or later, but it has **not been run on a real Mac with a signed app and a real push yet**: the macOS items of the [device checklist](docs/DEVICE_CHECKLIST.md) are pending and will be recorded in a later release. Treat macOS as unverified on hardware. See [macOS](#macos).
 
-> **Status: `0.3.0`.** It ports `react-native-notti` 0.8.0 to iOS, In-App Messages included; 0.2.0 added the `sdk_name` device field and renamed the Objective-C facade class; 0.3.0 adds macOS support. On iOS, the [device checklist](docs/DEVICE_CHECKLIST.md) passed on the maintainer's devices and App Store validation passed; a beta in a production host app follows. See [Known limitations](#known-limitations) and the [CHANGELOG](CHANGELOG.md).
+> **Status: `0.4.0`.** It ports `react-native-notti` 0.8.0 to iOS, In-App Messages included; 0.2.0 added the `sdk_name` device field and renamed the Objective-C facade class; 0.3.0 adds macOS support. On iOS, the [device checklist](docs/DEVICE_CHECKLIST.md) passed on the maintainer's devices and App Store validation passed; a beta in a production host app follows. See [Known limitations](#known-limitations) and the [CHANGELOG](CHANGELOG.md).
 
 ## Requirements
 
@@ -24,7 +24,7 @@ In Xcode: **File → Add Package Dependencies…** and enter:
 https://github.com/zeeplabs/zeep-notti-ios-sdk.git
 ```
 
-Choose the dependency rule **Up to Next Minor Version** from `0.3.0`. Before 1.0 a minor release can break the API (0.2.0 renamed the Objective-C class), so the rule stops before `0.4.0`.
+Choose the dependency rule **Up to Next Minor Version** from `0.4.0`. Before 1.0 a minor release can break the API (0.2.0 renamed the Objective-C class), so the rule stops before `0.5.0`.
 
 - Add the **`NottiSDK`** product to your app target.
 - Add the **`NottiSDKExtension`** product to your Notification Service Extension target (optional, for rich media).
@@ -33,7 +33,7 @@ In a `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/zeeplabs/zeep-notti-ios-sdk.git", .upToNextMinor(from: "0.3.0")),
+    .package(url: "https://github.com/zeeplabs/zeep-notti-ios-sdk.git", .upToNextMinor(from: "0.4.0")),
 ],
 targets: [
     .target(name: "YourApp", dependencies: [.product(name: "NottiSDK", package: "zeep-notti-ios-sdk")]),
