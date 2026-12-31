@@ -285,7 +285,7 @@ Result: Pass by owner report (Julio, 2026-10-26): run internally; device model, 
 
 ## macOS (separate section, items D22 onward)
 
-These items need a real Mac and cover macOS support (AD-025, `.specs/features/macos-support/`). CI proves the build, the unit tests and the launch hook on macOS; it cannot prove a signed app, a real APNs path, Notification Center or the quit path. Nothing below has been run: every item is **Not run** until a person with a Mac does it. The spike ids (S1 to S10) are the open questions of the macOS design; record each result here and in `.specs/features/macos-support/validation.md`.
+These items need a real Mac and cover macOS support (AD-025, `.specs/features/macos-support/`). CI proves the build, the unit tests and the launch hook on macOS; it cannot prove a signed app, a real APNs path, Notification Center or the quit path. D25, D27 and D31 passed by owner report on 2026-12-31 (details below); every other item is **Not run** until a person with a Mac does it. The spike ids (S1 to S10) are the open questions of the macOS design; record each result here and in `.specs/features/macos-support/validation.md`.
 
 **Prerequisites (all macOS items).**
 
@@ -338,8 +338,8 @@ Result: Not run (needs a real Mac).
 **Steps:** Send a push, quit the app, click the delivered banner in Notification Center. Click **Take initial click** after launch, then again. Repeat with a host whose delegate is set in `applicationDidFinishLaunching` and with one that never sets it.
 **Expected:** One `clicked` row from the first **Take initial click**, none from the second. If the click is lost, record it: plan B of the design (assign the fallback delegate one run-loop turn earlier on macOS) becomes a follow-up before the release.
 
-- [ ] Pass  - [ ] Fail  - [x] Not run
-Result: Not run (needs a real Mac).
+- [x] Pass  - [ ] Fail  - [ ] Not run
+Result: Pass by owner report (Julio, 2026-12-31): run on a MacBook with a native macOS app, on the same macOS version as the development machine. Which variants of the steps were run, the Mac model and the exact macOS version were not recorded.
 
 ## D26. Silent push `received` on macOS (S3)
 
@@ -362,8 +362,8 @@ Result: Not run (needs a real Mac).
 - Quit latency under 2 seconds with the network off; with the network up the backend shows `session_count` and `session_time_seconds` updated; nothing hangs.
 - Step 2: record the session count and compare it with what a user would expect (resign active ends a session, design C1). If it is too noisy, the alternative (end on hide or occlusion) is a one-line change in `NottiLifecycle`.
 
-- [ ] Pass  - [ ] Fail  - [x] Not run
-Result: Not run (needs a real Mac).
+- [x] Pass  - [ ] Fail  - [ ] Not run
+Result: Pass by owner report (Julio, 2026-12-31): run on a MacBook with a native macOS app, on the same macOS version as the development machine. Which variants of the steps were run, the Mac model and the exact macOS version were not recorded.
 
 ## D28. SwiftUI app with `@NSApplicationDelegateAdaptor` (S3)
 
@@ -402,8 +402,8 @@ Result: Not run (needs a real Mac).
 **Steps:** Send a push with an image URL (and one with a video or audio); also one that exceeds the deadline.
 **Expected:** The image is attached in the banner on macOS 12 and on the latest; video or audio attach or fall back; the deadline path delivers the original content. No log line carries the media URL.
 
-- [ ] Pass  - [ ] Fail  - [x] Not run
-Result: Not run (needs a real Mac).
+- [x] Pass  - [ ] Fail  - [ ] Not run
+Result: Pass by owner report (Julio, 2026-12-31): run on a MacBook with a native macOS app, on the same macOS version as the development machine. Which variants of the steps were run, the Mac model and the exact macOS version were not recorded.
 
 ## D32. Sandbox and hardened runtime (S10)
 
